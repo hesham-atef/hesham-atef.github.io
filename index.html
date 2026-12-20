@@ -85,9 +85,12 @@
 <div class="wrap">
   <header>
     <button class="lang" id="langBtn" type="button">العربية</button>
-    <h1>Hesham Mohammed Atef</h1>
-    <p class="role">Logistics &nbsp;|&nbsp; Warehouse &amp; Yard Operations &nbsp;|&nbsp; Accounting</p>
-    <p class="meta">Suez, Egypt &nbsp;·&nbsp; <a href="mailto:heshamatef971@gmail.com">heshamatef971@gmail.com</a></p>
+    <h1 id="nameEn">Hesham Mohammed Atef</h1>
+    <h1 id="nameAr" hidden>هشام محمد عاطف</h1>
+    <p class="role" id="roleEn">Logistics &nbsp;|&nbsp; Warehouse &amp; Yard Operations &nbsp;|&nbsp; Accounting</p>
+    <p class="role" id="roleAr" hidden>لوجستيات &nbsp;|&nbsp; عمليات المخازن والساحات &nbsp;|&nbsp; محاسبة</p>
+    <p class="meta" id="metaEn">Suez, Egypt &nbsp;·&nbsp; <a href="mailto:heshamatef971@gmail.com">heshamatef971@gmail.com</a></p>
+    <p class="meta" id="metaAr" hidden>السويس، مصر &nbsp;·&nbsp; <a href="mailto:heshamatef971@gmail.com">heshamatef971@gmail.com</a></p>
   </header>
 
   <!-- English -->
@@ -227,11 +230,17 @@
   var btn = document.getElementById('langBtn');
   var en = document.getElementById('en'), ar = document.getElementById('ar');
   var footEn = document.getElementById('footEn'), footAr = document.getElementById('footAr');
+  var head = {
+    en: [document.getElementById('nameEn'), document.getElementById('roleEn'), document.getElementById('metaEn')],
+    ar: [document.getElementById('nameAr'), document.getElementById('roleAr'), document.getElementById('metaAr')]
+  };
   var title = document.title;
   function setLang(l){
     var isAr = l === 'ar';
     en.hidden = isAr; ar.hidden = !isAr;
     footEn.hidden = isAr; footAr.hidden = !isAr;
+    head.en.forEach(function(el){ el.hidden = isAr; });
+    head.ar.forEach(function(el){ el.hidden = !isAr; });
     document.body.classList.toggle('ar', isAr);
     document.documentElement.lang = l;
     document.documentElement.dir = isAr ? 'rtl' : 'ltr';
